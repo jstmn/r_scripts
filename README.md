@@ -143,11 +143,15 @@ echo "alias gb='git branch'" >> ~/.bashrc
 echo "alias gs='git status'" >> ~/.bashrc
 echo "alias gpushhead='git push origin HEAD'" >> ~/.bashrc
 # echo 'alias gpullcurrent="git pull origin $(git branch --show-current)"' >> ~/.bashrc
+
+# IF MACOS:
 echo "set -g mouse on" >> ~/.tmux.conf
 echo "set -g history-limit 50000" >> ~/.tmux.conf
 echo "set -g history-limit 50000" >> ~/.tmux.conf
 echo "set -g default-terminal 'tmux-256color'" >> ~/.tmux.conf
 echo "set -ag terminal-overrides ',xterm-256color:RGB'" >> ~/.tmux.conf
+# IF UBUNTU:
+cd /tmp && curl -fsSL https://raw.githubusercontent.com/jstmn/r_scripts/refs/heads/master/.tmux.conf -o .tmux.conf && { [ -f ~/.tmux.conf ] && mv ~/.tmux.conf ~/.tmux.conf.bak; true; } && mv .tmux.conf ~/
 
 printf '\n' >> ~/.zchrc && cat >> ~/.zchrc <<'EOF'
 get_git_branch() {
